@@ -54,6 +54,11 @@ def main() -> int:
     if back != EXCUSE:
         print("error: round-trip mismatch", file=sys.stderr)
         return 1
+    # Byte-count check: the file on disk must hold exactly the excuse's
+    # bytes, so an encoding surprise cannot slip a different text past.
+    if os.path.getsize(out_path) != len(EXCUSE.encode("utf-8")):
+        print("error: byte count does not match the excuse", file=sys.stderr)
+        return 1
 
     print(f"wrote {out_path} ({len(EXCUSE)} chars)")
     print(EXCUSE)
